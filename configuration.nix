@@ -18,8 +18,8 @@
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
-  # Keep SSH available for remote administration. Preserve your existing SSH
-  # keys, hardening, and bootloader settings from the installed configuration.
+  # Keep SSH available for remote administration. Preserve existing SSH keys,
+  # hardening, and bootloader settings from the installed configuration.
   services.openssh.enable = true;
 
   services.power-profiles-daemon.enable = true;
@@ -46,7 +46,7 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # IMPORTANT: set this to the existing installation's original stateVersion.
-  # It is not the nixpkgs release selector.
-  system.stateVersion = "25.11";
+  # Preserve the value used when this NixOS installation was created.
+  # Do not use this option to select or upgrade a release.
+  system.stateVersion = "26.11";
 }
